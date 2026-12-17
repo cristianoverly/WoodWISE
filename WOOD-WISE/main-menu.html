@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Main Menu · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="main-menu" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <!-- 1. Welcome + AI prompt -->
+      <section class="card hero" aria-labelledby="heroTitle">
+        <p class="eyebrow" id="welcomeLine">Welcome back</p>
+        <h1 id="heroTitle" class="mt-8">Plan woodwork from your real timber stock</h1>
+        <p class="lead">Describe a furniture piece or workshop build. Wood Wise checks your lumber grades, moisture levels, and offcuts, then prepares a 2D concept and 3D cut plan.</p>
+
+        <form class="prompt-box" id="heroForm" novalidate>
+          <label for="heroPrompt" class="sr-only">Describe your build</label>
+          <textarea id="heroPrompt" rows="3" placeholder="e.g., Design a 6-seat white oak trestle dining table using my current 8/4 kiln-dried stock, maximizing yield and saving usable offcuts…"></textarea>
+          <div class="prompt-bar">
+            <div class="left">
+              <a href="wood-stock.html" class="chip static" id="speciesChip"></a>
+              <span class="chip static mono" id="kerfChip"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" id="askBtn"></button>
+          </div>
+        </form>
+        <div class="error-text mt-8" data-error-for="heroPrompt"></div>
+        <div class="try-row" id="tryRow"><span>Try a prompt:</span></div>
+      </section>
+
+      <!-- 2. Workshop resource snapshot -->
+      <section class="section" aria-labelledby="snapTitle">
+        <div class="section-head">
+          <h2 id="snapTitle">Workshop resource snapshot</h2>
+          <a href="wood-stock.html" class="link-arrow" id="manageLink">Manage wood stock</a>
+        </div>
+        <div id="snapshot"></div>
+      </section>
+
+      <!-- 3. Recent builds -->
+      <section class="section" aria-labelledby="buildsTitle">
+        <div class="section-head">
+          <h2 id="buildsTitle">Recent builds &amp; 3D cut plans</h2>
+          <a href="cutting-optimizer.html" class="link-arrow" id="openOptLink">Open 3D Optimizer</a>
+        </div>
+        <div id="recentBuilds"></div>
+      </section>
+
+      <!-- 4. Preset builds -->
+      <section class="section" aria-labelledby="presetTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="presetTitle">Not sure what to prompt? Start with a preset build</h2>
+            <p>Load any workshop preset directly into the AI chat box above, matched to your current lumber stock.</p>
+          </div>
+          <span class="chip static">1-Click Prompt Fill</span>
+        </div>
+        <div class="grid grid-3" id="presets"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/engine/renderer3d.js"></script>
+  <script src="js/engine/drawing2d.js"></script>
+  <script src="js/engine/ai-agent.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

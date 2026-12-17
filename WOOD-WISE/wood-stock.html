@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wood Stock · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="wood-stock" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Workshop Wood Stock &amp; Quality</h1>
+          <p>Live lumber grades, moisture content, and offcut racks used by Wood Wise AI for build recommendations.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="addStockBtn">Log New Stock</button>
+        </div>
+      </div>
+
+      <div class="summary-strip" id="summary"></div>
+
+      <div class="toolbar">
+        <div class="search">
+          <span id="searchIcon"></span>
+          <label for="searchInput" class="sr-only">Search stock</label>
+          <input class="input" id="searchInput" type="search" placeholder="Search species, grade, or thickness…">
+        </div>
+        <div class="filters">
+          <div class="filters" id="categoryChips" role="group" aria-label="Filter by category"></div>
+          <label for="gradeFilter" class="sr-only">Filter by grade</label>
+          <select class="select" id="gradeFilter"></select>
+          <label for="speciesFilter" class="sr-only">Filter by material</label>
+          <select class="select" id="speciesFilter"></select>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Stock inventory">
+        <div id="stockTable"></div>
+      </section>
+      <p class="muted mt-12" style="font-size:12.5px" id="tableFoot"></p>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <datalist id="speciesList">
+    <option value="American White Oak"></option><option value="Red Oak"></option><option value="Black Walnut"></option>
+    <option value="Hard Maple"></option><option value="Cherry"></option><option value="Teak (Jati)"></option>
+    <option value="Mahogany"></option><option value="White Ash"></option><option value="Pine"></option><option value="Baltic Birch Plywood"></option>
+  </datalist>
+  <datalist id="gradeList">
+    <option value="FAS"></option><option value="Select & Better"></option><option value="#1 Common"></option><option value="#2 Common"></option>
+    <option value="B/BB Grade"></option><option value="BB/BB Grade"></option><option value="Offcut Bin"></option>
+  </datalist>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/pages/wood-stock.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

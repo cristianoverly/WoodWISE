@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body" data-page="register" data-auth="guest-only">
+  <div class="auth-wrap">
+    <aside class="auth-side">
+      <a href="login.html" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 15 9"/><path d="m14 5 5 5-3 3-5-5z"/><path d="M4 20l2-5 3 3z"/></svg></span>Wood Wise</a>
+      <div>
+        <h2>Turn every board foot into a purposeful build.</h2>
+        <p>Create a workshop account to log lumber, ask the AI for stock-verified designs, and export optimized cut sheets.</p>
+        <ul class="auth-points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Start with demo data or an empty inventory.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Your stock, builds and orders stay separate per account.</li>
+        </ul>
+      </div>
+      <p class="foot-note">Prototype build · Data stored locally in your browser</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="card">
+          <h1>Create your account</h1>
+          <p class="lead">Set up your workshop profile in under a minute.</p>
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input class="input" id="name" autocomplete="name" placeholder="e.g. Marcus Vance">
+              <div class="error-text" data-error-for="name"></div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" type="email" id="email" autocomplete="email" placeholder="you@workshop.com">
+              <div class="error-text" data-error-for="email"></div>
+            </div>
+            <div class="field">
+              <label for="workshop">Company / Workshop name</label>
+              <input class="input" id="workshop" autocomplete="organization" placeholder="e.g. Vance Custom Joinery">
+              <div class="error-text" data-error-for="workshop"></div>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-group">
+                <input class="input" type="password" id="password" autocomplete="new-password" placeholder="At least 8 characters">
+                <button type="button" class="addon" id="togglePw" aria-label="Show password"></button>
+              </div>
+              <div class="pw-meter"><span id="pwMeter"></span></div>
+              <div class="hint" id="pwHint">Use 8+ characters with letters and numbers.</div>
+              <div class="error-text" data-error-for="password"></div>
+            </div>
+            <div class="field">
+              <label for="confirm">Confirm password</label>
+              <input class="input" type="password" id="confirm" autocomplete="new-password" placeholder="Repeat password">
+              <div class="error-text" data-error-for="confirm"></div>
+            </div>
+            <div class="field">
+              <label class="checkbox"><input type="checkbox" id="terms"> <span>I agree to the <button type="button" class="text-link" id="termsLink">Terms &amp; Conditions</button> of this prototype.</span></label>
+              <div class="error-text" data-error-for="terms"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="registerBtn">Create account</button>
+          </form>
+        </div>
+        <p class="auth-switch">Already have an account? <a href="login.html">Back to sign in</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/pages/auth-pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

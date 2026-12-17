@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Cutting Optimizer · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cutting-optimizer" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <!-- Empty state (tidak ada desain aktif) -->
+      <section id="optEmpty" class="hidden"></section>
+
+      <div id="optContent" class="hidden">
+        <div class="page-head">
+          <div>
+            <h1 id="optTitle"></h1>
+            <p id="optSub"></p>
+          </div>
+          <div class="actions">
+            <a href="ai-studio.html" class="btn btn-outline" id="backBtn">Back to AI Studio</a>
+            <button type="button" class="btn btn-primary" id="exportBtn">Export Cut Sheet</button>
+          </div>
+        </div>
+
+        <div class="opt-grid">
+          <!-- KIRI: viewer + revisi -->
+          <div class="stack">
+            <section class="card" aria-label="3D viewer">
+              <div class="viewer-tabs" role="tablist">
+                <button type="button" class="tab active" data-view="iso" role="tab" aria-selected="true"></button>
+                <button type="button" class="tab" data-view="exploded" role="tab" aria-selected="false"></button>
+                <button type="button" class="tab" data-view="nesting" role="tab" aria-selected="false"></button>
+                <span class="dims" id="viewerDims"></span>
+                <button type="button" class="btn btn-outline btn-icon" id="resetView" title="Reset view" aria-label="Reset view"></button>
+              </div>
+              <div class="viewer" id="viewer">
+                <canvas id="viewerCanvas" aria-label="Interactive 3D model"></canvas>
+                <div class="nest-wrap hidden" id="nestWrap"></div>
+                <div class="tooltip hidden" id="partTip"></div>
+              </div>
+              <div class="viewer-foot">
+                <span id="viewerHint">Drag to orbit · Scroll to zoom · Click any plank to inspect cut dimensions</span>
+                <span class="mono" id="viewerCount"></span>
+              </div>
+            </section>
+
+            <section class="card card-pad" aria-label="Revise 3D model">
+              <div class="row-between">
+                <h3 style="font-size:15px">Revise 3D model</h3>
+                <span class="muted" style="font-size:13px">Describe changes to geometry, joinery, or wood thickness</span>
+              </div>
+              <form class="row mt-12" id="reviseForm" novalidate style="flex-wrap:wrap">
+                <label for="reviseInput" class="sr-only">Revision request</label>
+                <input class="input" id="reviseInput" style="flex:1;min-width:220px" placeholder="e.g., Make it 1800 mm long and 10 mm thicker, chamfer the tabletop underside…">
+                <button type="submit" class="btn btn-brown" id="reviseBtn"></button>
+              </form>
+              <div class="row mt-12" style="flex-wrap:wrap;gap:8px" id="reviseChips">
+                <button type="button" class="chip" data-revise="chamfer">+ Chamfer underside</button>
+                <button type="button" class="chip" data-revise="wedged">+ Double wedged tenon</button>
+                <button type="button" class="chip" data-revise="save">+ Save 1 board</button>
+              </div>
+
+              <div style="border-top:1px solid var(--border);margin-top:16px;padding-top:14px">
+                <div class="row-between"><h3 style="font-size:14px">Dimensions &amp; material</h3><span class="muted" style="font-size:12px" id="limitsHint"></span></div>
+                <form id="dimForm" novalidate class="mt-12">
+                  <div class="dim-grid">
+                    <div class="field"><label for="dimL">Length (mm)</label><input class="input" id="dimL" type="number" inputmode="numeric"></div>
+                    <div class="field"><label for="dimW">Depth (mm)</label><input class="input" id="dimW" type="number" inputmode="numeric"></div>
+                    <div class="field"><label for="dimH">Height (mm)</label><input class="input" id="dimH" type="number" inputmode="numeric"></div>
+                    <div class="field"><label for="dimT">Thickness (mm)</label><input class="input" id="dimT" type="number" inputmode="numeric"></div>
+                  </div>
+                  <div class="error-text mt-8" id="dimError"></div>
+                  <div class="row mt-12" style="flex-wrap:wrap">
+                    <div class="field" style="flex:1;min-width:220px"><label for="dimStock">Primary stock</label><select class="select" id="dimStock"></select></div>
+                    <div class="row" style="align-self:flex-end;gap:8px">
+                      <button type="button" class="btn btn-outline" id="dimReset">Reset</button>
+                      <button type="submit" class="btn btn-primary" id="dimApply">Apply changes</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <!-- KANAN: hasil optimasi + cut list -->
+          <div class="stack">
+            <section class="card card-pad" aria-label="Cut optimization">
+              <div class="row-between"><h3>Cut Optimization</h3><span class="badge badge-green badge-mono" id="yieldBadge"></span></div>
+              <div class="kv-grid mt-16" id="optKv"></div>
+              <div class="mt-16" id="optBar"></div>
+              <div class="mt-16" id="stockCheck"></div>
+              <div class="stack mt-16" style="--gap:8px">
+                <button type="button" class="btn btn-outline btn-block" id="reserveBtn"></button>
+                <a href="shipping-payment.html" class="btn btn-soft btn-block" id="orderBtn"></a>
+              </div>
+            </section>
+
+            <section class="card" aria-label="Cut list">
+              <div class="card-head"><h3 id="cutListTitle">Cut List</h3><span class="muted" style="font-size:13px" id="cutListMat"></span></div>
+              <div class="table-wrap"><table class="table" id="cutTable"></table></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Schematic & build specs -->
+        <section class="card section" aria-label="Furniture design schematic and build specs">
+          <div class="card-head">
+            <div>
+              <h3 id="schemTitle">Furniture Design Schematic &amp; Build Specs</h3>
+              <p class="muted" style="font-size:13px;margin-top:2px">Orthographic elevations, joinery notes, and shop assembly sequence</p>
+            </div>
+            <span class="badge badge-green badge-mono" id="schemScale"></span>
+          </div>
+          <div class="card-body">
+            <div class="grid schem-grid" id="schemGrid">
+              <div>
+                <div class="drawing-box" style="border:1px solid var(--border);border-radius:10px" id="schemDrawing"></div>
+                <div class="row-between mt-8" style="font-size:12.5px"><span class="soft">Front Elevation · End Profile</span><span class="mono muted" id="tolerance">Tolerance ±0.5 mm</span></div>
+              </div>
+              <div>
+                <div class="spec-tiles" id="specTiles"></div>
+                <div class="sequence"><h3 style="font-size:14px">Shop Build Sequence</h3><ol id="sequence"></ol></div>
+                <div class="sequence" id="revNotesBox"><h3 style="font-size:14px">Revision notes</h3><ul id="revNotes" style="margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--text-soft)"></ul></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/engine/drawing2d.js"></script>
+  <script src="js/engine/renderer3d.js"></script>
+  <script src="js/engine/ai-agent.js"></script>
+  <script src="js/pages/optimizer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

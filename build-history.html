@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build History · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="build-history" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Build history</h1>
+          <p>Every build plan you've made, with its material, yield and latest revision.</p>
+        </div>
+        <div class="actions">
+          <a href="main-menu.html?focus=prompt" class="btn btn-primary" id="newBuildBtn">New build</a>
+        </div>
+      </div>
+
+      <form class="toolbar" id="historyFilters" role="search" novalidate>
+        <div class="search">
+          <span id="searchIcon"></span>
+          <label for="historySearch" class="sr-only">Search builds by name</label>
+          <input class="input" id="historySearch" type="search" placeholder="Search builds by name…" maxlength="80">
+        </div>
+        <div class="filters">
+          <label for="typeFilter" class="sr-only">Filter by furniture type</label>
+          <select class="select" id="typeFilter"></select>
+          <label for="statusFilter" class="sr-only">Filter by status</label>
+          <select class="select" id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="reserved">Stock reserved</option>
+            <option value="ordered">Ordered</option>
+          </select>
+          <label for="sortSelect" class="sr-only">Sort builds</label>
+          <select class="select" id="sortSelect">
+            <option value="recent">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="yield">Highest yield</option>
+          </select>
+        </div>
+      </form>
+
+      <p class="muted history-count" id="historyCount" aria-live="polite"></p>
+      <div id="historyResults"></div>
+      <nav class="pager" id="historyPager" aria-label="Build history pages"></nav>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/engine/renderer3d.js"></script>
+  <script src="js/pages/build-history.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

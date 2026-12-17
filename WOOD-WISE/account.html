@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="account" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1>Account settings</h1>
+          <p>Manage your profile, password, workshop defaults and prototype data.</p>
+        </div>
+      </div>
+
+      <div class="account-grid">
+        <nav class="card account-nav" aria-label="Account sections" id="accountNav">
+          <a data-tab="profile" class="active"><span data-icon="user"></span>Profile</a>
+          <a data-tab="security"><span data-icon="lock"></span>Change password</a>
+          <a data-tab="settings"><span data-icon="settings"></span>Workshop settings</a>
+          <a data-tab="data"><span data-icon="database"></span>Data &amp; demo</a>
+          <hr>
+          <a id="logoutLink" style="color:var(--red-600)"><span data-icon="logout"></span>Log out</a>
+        </nav>
+
+        <div>
+          <!-- PROFILE -->
+          <section class="card" data-panel="profile">
+            <div class="card-head"><h3>Profile information</h3><span class="muted" style="font-size:13px" id="memberSince"></span></div>
+            <form class="card-body" id="profileForm" novalidate>
+              <div class="profile-pic">
+                <div class="pic" id="picPreview"></div>
+                <div>
+                  <div class="row" style="flex-wrap:wrap;gap:8px">
+                    <label class="btn btn-outline btn-sm" for="picInput" style="cursor:pointer"><span data-icon="camera" style="display:inline-flex;width:16px"></span>Upload photo</label>
+                    <input type="file" id="picInput" accept="image/png,image/jpeg,image/webp" class="sr-only">
+                    <button type="button" class="btn btn-ghost btn-sm" id="picRemove">Remove</button>
+                  </div>
+                  <p class="muted mt-8" style="font-size:12.5px">PNG, JPG or WEBP up to 3 MB. Resized to 256 px and stored in this browser.</p>
+                  <div class="error-text" data-error-for="picInput"></div>
+                </div>
+              </div>
+              <div class="form-grid mt-20">
+                <div class="field"><label for="pName">Full name</label><input class="input" id="pName" autocomplete="name"><div class="error-text" data-error-for="pName"></div></div>
+                <div class="field"><label for="pEmail">Email</label><input class="input" id="pEmail" type="email" autocomplete="email"><div class="error-text" data-error-for="pEmail"></div></div>
+                <div class="field full"><label for="pWorkshop">Workshop name</label><input class="input" id="pWorkshop" autocomplete="organization"><div class="error-text" data-error-for="pWorkshop"></div></div>
+              </div>
+              <div class="row mt-20" style="justify-content:flex-end;gap:10px">
+                <button type="button" class="btn btn-outline" id="profileCancel">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="profileSave">Save changes</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- SECURITY -->
+          <section class="card hidden" data-panel="security">
+            <div class="card-head"><h3>Change password</h3></div>
+            <form class="card-body" id="pwForm" novalidate>
+              <div class="alert alert-warn">This prototype stores a simple hash in localStorage — it is not secure. Don't reuse a real password.</div>
+              <div class="form-grid mt-16">
+                <div class="field full"><label for="pwCurrent">Current password</label><input class="input" id="pwCurrent" type="password" autocomplete="current-password"><div class="error-text" data-error-for="pwCurrent"></div></div>
+                <div class="field"><label for="pwNew">New password</label><input class="input" id="pwNew" type="password" autocomplete="new-password"><div class="pw-meter"><span id="pwMeter"></span></div><div class="error-text" data-error-for="pwNew"></div></div>
+                <div class="field"><label for="pwConfirm">Confirm new password</label><input class="input" id="pwConfirm" type="password" autocomplete="new-password"><div class="error-text" data-error-for="pwConfirm"></div></div>
+              </div>
+              <div class="row mt-20" style="justify-content:flex-end;gap:10px">
+                <button type="reset" class="btn btn-outline">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="pwSave">Update password</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="card hidden" data-panel="settings">
+            <div class="card-head"><h3>Workshop settings</h3><span class="muted" style="font-size:13px">Used by the AI planner and cut optimizer</span></div>
+            <form class="card-body" id="settingsForm" novalidate>
+              <div class="setting-row"><div><div class="t">Blade kerf (mm)</div><div class="d">Width removed by each saw cut. Affects nesting, yield and offcut sizes.</div></div>
+                <div class="field" style="width:140px"><input class="input mono" id="sKerf" type="number" step="0.1"><div class="error-text" data-error-for="sKerf"></div></div></div>
+              <div class="setting-row"><div><div class="t">Minimum usable offcut</div><div class="d">Leftovers smaller than this length × width are counted as trim, not saved offcuts.</div></div>
+                <div class="row" style="gap:8px"><div class="field" style="width:110px"><label for="sMinL" style="font-size:11px">Length mm</label><input class="input mono" id="sMinL" type="number"><div class="error-text" data-error-for="sMinL"></div></div>
+                <div class="field" style="width:110px"><label for="sMinW" style="font-size:11px">Width mm</label><input class="input mono" id="sMinW" type="number"><div class="error-text" data-error-for="sMinW"></div></div></div></div>
+              <div class="setting-row"><div><div class="t">Offcut-first for small parts</div><div class="d">Let the AI source wedges and small parts from the Offcut Bin when sizes allow.</div></div>
+                <label class="switch"><input type="checkbox" id="sPrefer"><span></span><span class="sr-only">Offcut-first</span></label></div>
+              <div class="setting-row"><div><div class="t">Auto-log offcuts when reserving stock</div><div class="d">Usable leftovers from a reserved build are added to the Offcut Bin automatically.</div></div>
+                <label class="switch"><input type="checkbox" id="sAutoLog"><span></span><span class="sr-only">Auto-log offcuts</span></label></div>
+              <div class="row mt-16" style="justify-content:flex-end;gap:10px">
+                <button type="button" class="btn btn-outline" id="settingsDefaults">Restore defaults</button>
+                <button type="submit" class="btn btn-primary">Save settings</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- DATA -->
+          <section class="card hidden" data-panel="data">
+            <div class="card-head"><h3>Data &amp; demo</h3><span class="badge badge-neutral" id="dataModeBadge"></span></div>
+            <div class="card-body">
+              <div class="grid grid-4" id="dataStats"></div>
+              <div class="setting-row mt-12"><div><div class="t">Load demo workshop</div><div class="d">Replace your inventory with 6 demo lots and 3 calculated sample builds.</div></div><button type="button" class="btn btn-outline" id="loadDemo">Load demo data</button></div>
+              <div class="setting-row"><div><div class="t">Start with empty inventory</div><div class="d">Remove all stock, builds, chat and orders for this account.</div></div><button type="button" class="btn btn-outline" id="startEmpty">Reset to empty</button></div>
+              <div class="setting-row"><div><div class="t">Clear AI conversation</div><div class="d">Delete chat history only. Stock and builds are kept.</div></div><button type="button" class="btn btn-outline" id="clearChat">Clear chat</button></div>
+              <div class="setting-row"><div><div class="t">Export my data</div><div class="d">Download your stock, builds and orders as JSON (handy for a future FastAPI + SQLite import).</div></div><button type="button" class="btn btn-outline" id="exportData">Download JSON</button></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/pages/account.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

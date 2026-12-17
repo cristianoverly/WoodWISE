@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission &amp; Vision · Wood Wise</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="mission-vision" data-auth="required">
+  <div id="app-nav"></div>
+
+  <main class="page">
+    <div class="container">
+      <!-- Hero -->
+      <section class="card mv-hero">
+        <p class="eyebrow">Why Wood Wise exists</p>
+        <h1>Zero-waste woodworking, guided by real timber stock</h1>
+        <p>Wood Wise bridges traditional craftsmanship and AI-powered industrial optimization—helping custom furniture workshops and independent woodworkers turn every board foot and offcut into purposeful, enduring builds.</p>
+      </section>
+
+      <!-- Masalah yang diselesaikan -->
+      <section class="section">
+        <div class="grid grid-3">
+          <div class="card practice">
+            <div class="ico brown" data-icon="alert"></div>
+            <h3>The problem</h3>
+            <p>Wood processing shops often plan cuts by hand. Boards are over-ordered, cutting patterns waste material, and usable trimmings end up in the scrap bin because nobody tracks them.</p>
+          </div>
+          <div class="card practice">
+            <div class="ico" data-icon="bot"></div>
+            <h3>The agent</h3>
+            <p>Wood Wise is a Smart Wood Resource Optimization Agent: it reads your inventory, reasons about the requested product, and returns a design that your stock can actually produce.</p>
+          </div>
+          <div class="card practice">
+            <div class="ico" data-icon="chart"></div>
+            <h3>The outcome</h3>
+            <p>Higher cutting yield, fewer purchase orders, clear cut sheets for the shop floor, and a growing offcut inventory that feeds future builds instead of the dumpster.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mission & Vision -->
+      <section class="section">
+        <div class="grid grid-2">
+          <article class="card mv-card">
+            <div class="title-row"><span class="icon-tile green" data-icon="flag"></span><h2>Our Mission</h2></div>
+            <p class="body">Empower every woodworker to plan, visualize, and mill furniture with minimal waste by connecting live lumber stock, AI design reasoning, and 3D cut-sheet optimization in one workspace.</p>
+            <div class="kpi"><span>Target workshop yield</span><span class="mono">&gt; 92% per project</span></div>
+            <div class="kpi" style="margin-top:0;border-top:0;padding-top:4px"><span class="muted" style="font-weight:500">Your current average</span><span class="mono" id="myYield">—</span></div>
+          </article>
+          <article class="card mv-card">
+            <div class="title-row"><span class="icon-tile orange" data-icon="eye"></span><h2>Our Vision</h2></div>
+            <p class="body">A circular woodworking ecosystem where kiln-dried hardwoods and sheet goods are never over-ordered or discarded, and every offcut becomes the starting point for the next craft piece.</p>
+            <div class="kpi"><span>Scrap-to-build reuse</span><span class="mono brown">100% cataloged offcuts</span></div>
+            <div class="kpi" style="margin-top:0;border-top:0;padding-top:4px"><span class="muted" style="font-weight:500">Offcuts in your bin</span><span class="mono brown" id="myOffcuts">—</span></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How we put it into practice -->
+      <section class="section">
+        <div class="section-head"><h2>How we put it into practice</h2></div>
+        <div class="grid grid-3">
+          <div class="card practice">
+            <div class="ico" data-icon="trees"></div>
+            <h3>Stock-First Intelligence</h3>
+            <p>Every AI recommendation checks your real board feet, wood grade, and moisture percentage before suggesting dimensions or joinery.</p>
+          </div>
+          <div class="card practice">
+            <div class="ico" data-icon="scan"></div>
+            <h3>3D Revision Before Milling</h3>
+            <p>Inspect 2D schematics and 3D models, then revise thickness, overhangs, or joints in plain language before making a single saw cut.</p>
+          </div>
+          <div class="card practice">
+            <div class="ico brown" data-icon="recycle"></div>
+            <h3>Offcut Circularity</h3>
+            <p>Usable trimmings are tracked in your offcut bin so future shelves, wedges, and shop jigs draw from existing timber first.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alur agent -->
+      <section class="section">
+        <div class="section-head">
+          <div><h2>How the Wood Wise agent works</h2><p>The same loop runs every time you send a prompt in AI Studio.</p></div>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step"><strong>Understand</strong>Reads your instruction and checks that the furniture type, size and material are clear — or asks for what's missing.</div>
+          <div class="flow-step"><strong>Check stock</strong>Matches species, thickness, moisture and offcuts in your live inventory.</div>
+          <div class="flow-step"><strong>Design</strong>Generates a parametric build plan with joinery notes, cut list and hardware.</div>
+          <div class="flow-step"><strong>Optimize</strong>Nests every part on real boards, measuring kerf, yield and reusable offcuts.</div>
+          <div class="flow-step"><strong>Revise &amp; save</strong>You adjust in plain language; the result is saved for 3D review, export and ordering.</div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="cta-band">
+          <div>
+            <h2>Ready to optimize your next build?</h2>
+            <p>Start with an AI prompt on Main Menu or review your current lumber stock.</p>
+          </div>
+          <div class="row" style="flex-wrap:wrap">
+            <a href="wood-stock.html" class="btn btn-outline">View Wood Stock</a>
+            <a href="ai-studio.html" class="btn btn-primary" id="ctaAsk">Ask Wood Wise AI</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script src="js/core/store.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/engine/planner.js"></script>
+  <script src="js/pages/mission.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
